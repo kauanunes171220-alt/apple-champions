@@ -1,9 +1,20 @@
-/* Additional mobile game-scene tuning. */
-@media (max-width: 620px) {
-    /* Fill the narrow screen with the whole orchard instead of zoom-cropping it. */
-    body:has(#gameCanvas) {
-        background-size: 100% 100%;
-        background-position: center;
-        background-attachment: scroll;
+/* Mobile portrait orchard background. */
+@media (max-width: 620px) and (orientation: portrait) {
+    html,
+    body {
+        background-image: url("../assets/ingame-orchard-mobile.svg") !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: scroll !important;
+    }
+}
+
+@media (max-width: 620px) and (orientation: landscape) {
+    html,
+    body {
+        background-image: url("../assets/ingame-orchard.svg") !important;
+        background-size: cover !important;
+        background-position: center center !important;
     }
 }
