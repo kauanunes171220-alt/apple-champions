@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#172d43">
+    <title>Apple Champions — Partida</title>
+    <link rel="stylesheet" href="ui/styles.css">
+    <link rel="stylesheet" href="ui/ingame.css">
+    <script src="scripts/music.js" defer></script>
+    <script src="scripts/ingame.js" defer></script>
+</head>
+<body>
+    <div id="hud">
+        <div id="hudLeft">
+            <div class="hud-emblem"><img src="assets/golden-apple.svg" alt=""></div>
+            <div class="score-card"><small>COLHEITA</small><span id="scoreDisplay">0</span></div>
+            <div class="coin-card"><span class="coin-glyph">✦</span><span id="coinsDisplay">0</span></div>
+        </div>
+        <div id="hudRight">
+            <button id="btnPause" class="hud-btn" type="button"><b>Ⅱ</b><span>PAUSAR</span></button>
+            <button id="btnMute" class="hud-btn mute-btn" type="button" aria-label="Ativar ou silenciar áudio">♫</button>
+        </div>
+    </div>
+
+    <div id="eventStatus" role="img" aria-live="polite" aria-label="Tempo aberto">
+        <img id="eventIcon" src="assets/weather-clear.svg" alt="" title="Tempo aberto">
+    </div>
+
+    <div id="eventToast" role="status"></div>
+    <div id="effectStatus" aria-live="polite"></div>
+    <div id="abilitiesContainer">
+        <div class="ability-slot"><button id="btnUseBasket" class="ability-btn btn-basket" type="button"><span>▱</span><small>CESTA</small></button><b>Q</b></div>
+        <div class="ability-slot"><button id="btnUseSlowMo" class="ability-btn btn-slow" type="button"><span>⌁</span><small>LENTO</small></button><b>E</b></div>
+        <div class="ability-slot"><button id="btnUseMagnet" class="ability-btn btn-magnet" type="button"><span>🧲</span><small>ÍMÃ</small></button><b>R</b></div>
+        <div class="ability-slot"><button id="btnUseGoldenBoost" class="ability-btn btn-golden" type="button"><span>✦</span><small>DOURADAS</small></button><b>F</b></div>
+    </div>
+
+    <div id="blindnessOverlay" aria-hidden="true"></div>
+    <div id="weatherFlash" aria-hidden="true"></div>
+    <div id="countdownOverlay" aria-live="polite">3</div>
+
+    <main id="ui">
+        <section class="pause-panel">
+            <div class="pause-topline"><span><i></i> APPLE CHAMPIONS · PAUSA</span><span id="menuRunLabel">PARTIDA ATIVA</span></div>
+            <h1 id="uiTitle">PAUSADO</h1>
+            <p id="uiDesc">Respire, prepare seu próximo movimento e volte para a colheita.</p>
+            <div id="statsDisplay">RECORDE 0 <span>✦ 0</span></div>
+            <div class="pause-actions">
+                <button id="startBtn" class="start-btn" type="button"><b>▶</b> CONTINUAR PARTIDA</button>
+                <button id="btnLobby" class="exit-btn" type="button">VOLTAR AO LOBBY</button>
+            </div>
+            <section id="shop" aria-label="Equipamento de partida">
+                <div class="shop-heading"><span>SUPRIMENTOS</span><small>USE SUAS MOEDAS PARA EQUIPAR</small></div>
+                <div class="shop-item">
+                    <span class="pause-shop-icon basket-icon">▱</span>
+                    <div class="item-info"><span class="item-name">Cesta maior</span><span class="item-cost">✦ 100 · 10s</span></div>
+                    <button id="btnBuyBasket" type="button">COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span class="pause-shop-icon double-icon">×2</span>
+                    <div class="item-info"><span class="item-name">Colheita dupla</span><span class="item-cost">✦ 250 · partida</span></div>
+                    <button id="btnBuyDouble" type="button">COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span class="pause-shop-icon slow-icon">⌁</span>
+                    <div class="item-info"><span class="item-name">Tempo lento</span><span class="item-cost">✦ 75 · 5s</span></div>
+                    <button id="btnBuySlowMo" type="button">COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span class="pause-shop-icon magnet-icon">🧲</span>
+                    <div class="item-info"><span class="item-name">Ímã de campo</span><span class="item-cost">✦ 175 · 10s</span></div>
+                    <button id="btnBuyMagnet" type="button">COMPRAR</button>
+                </div>
+                <div class="shop-item">
+                    <span class="pause-shop-icon golden-boost-icon">✦</span>
+                    <div class="item-info"><span class="item-name">Chuva dourada</span><span class="item-cost">✦ 220 · 10s</span></div>
+                    <button id="btnBuyGoldenBoost" type="button">COMPRAR</button>
+                </div>
+            </section>
+            <div class="pause-tip"><span>LEMBRETE</span> Maçãs especiais sempre vêm acompanhadas.</div>
+        </section>
+    </main>
+
+    <canvas id="gameCanvas"></canvas>
+</body>
+</html>

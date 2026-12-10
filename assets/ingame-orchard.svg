@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="640" y1="0" x2="640" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#62BBDD"/>
+      <stop offset=".72" stop-color="#C8E6CB"/>
+      <stop offset="1" stop-color="#E9D7A0"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="640" y1="360" x2="640" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9DCB8C"/>
+      <stop offset="1" stop-color="#549568"/>
+    </linearGradient>
+    <radialGradient id="sun-core" cx="0" cy="0" r="1" gradientTransform="matrix(0 48 -48 0 1018 126)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8D7"/>
+      <stop offset=".58" stop-color="#FFE56B"/>
+      <stop offset="1" stop-color="#FFB844"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1280v720H0z"/>
+  <circle cx="1018" cy="126" r="82" fill="#FFE59A" opacity=".2"/>
+  <circle cx="1018" cy="126" r="48" fill="url(#sun-core)" stroke="#FFF1B6" stroke-width="3"/>
+  <circle cx="1018" cy="126" r="68" fill="none" stroke="#FFF0B6" stroke-opacity=".58" stroke-width="2"/>
+  <g fill="#fff" opacity=".42">
+    <ellipse cx="250" cy="141" rx="83" ry="18"/><ellipse cx="296" cy="132" rx="44" ry="26"/>
+    <ellipse cx="773" cy="201" rx="78" ry="16"/><ellipse cx="819" cy="192" rx="42" ry="24"/>
+  </g>
+  <path d="M0 427c120-68 241-74 368-15 145-92 269-78 391-4 126-85 249-69 353-5 63-32 119-37 168-23v340H0V427Z" fill="#B2D39A"/>
+  <path d="M0 504c137-81 270-64 395 6 125-74 262-46 364 12 119-69 247-57 351 0 61-39 119-49 170-35v233H0V504Z" fill="url(#hill)"/>
+  <g fill="#4B8A5E">
+    <path d="M54 531c-43-34-47-87-10-115-5-51 44-78 83-54 42-32 94-8 88 42 42 28 30 88-12 106-15 53-77 72-115 36-13 0-21-4-34-15Z"/>
+    <path d="M1075 508c-37-29-41-74-9-98-4-44 37-66 71-46 36-27 80-7 75 36 36 23 25 74-11 89-13 45-65 61-98 31-11 0-18-3-28-12Z"/>
+    <path d="M1180 583c-31-23-34-59-8-78-3-35 30-53 57-37 29-22 64-6 59 29 28 19 20 60-9 72-10 36-52 49-79 25-8 0-14-3-20-11Z"/>
+    <path d="M-30 622c-29-22-32-55-8-73-3-32 28-49 53-34 27-20 60-5 55 27 26 17 18 56-9 68-9 33-49 45-73 23-8 0-13-3-18-11Z"/>
+  </g>
+  <g fill="#D85E4B" opacity=".94">
+    <circle cx="89" cy="481" r="8"/><circle cx="151" cy="502" r="7"/><circle cx="1114" cy="465" r="8"/>
+    <circle cx="1163" cy="492" r="7"/><circle cx="1211" cy="559" r="6"/>
+  </g>
+</svg>

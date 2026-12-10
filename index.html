@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183c31">
+    <title>Apple Champions — Lobby</title>
+    <link rel="stylesheet" href="ui/styles.css">
+    <link rel="stylesheet" href="ui/lobby.css">
+    <script src="scripts/music.js" defer></script>
+    <script src="scripts/lobby.js" defer></script>
+</head>
+<body class="lobby-page">
+    <div class="world-backdrop" aria-hidden="true"></div>
+    <div class="world-shade" aria-hidden="true"></div>
+    <main class="lobby-shell">
+        <header class="game-topbar">
+            <a class="brand" href="index.html" aria-label="Apple Champions">
+                <span class="brand-mark">A</span>
+                <span class="brand-name">APPLE <b>CHAMPIONS</b><small>ARCADE EDITION</small></span>
+            </a>
+            <div class="world-label"><span class="world-dot"></span><span>POMAR DO VALE<small>SETOR 01 · MODO ARCADE</small></span></div>
+            <div class="player-stats">
+                <div class="stat-pill"><img src="assets/golden-apple.svg" alt=""><span><small>MOEDAS</small><b id="coinsBalance">0</b></span></div>
+                <div class="stat-pill record-pill"><span class="trophy-icon">★</span><span><small>RECORDE</small><b id="bestScore">0</b></span></div>
+            </div>
+        </header>
+
+        <section class="lobby-main" aria-label="Menu principal">
+            <aside class="play-panel">
+                <span class="game-kicker"><i></i> NOVA PARTIDA DISPONÍVEL</span>
+                <h1>APPLE<br><em>CHAMPIONS</em></h1>
+                <p class="game-description">O pomar está vivo. Segure a cesta, leia o clima e não deixe nenhuma maçã escapar.</p>
+                <div class="last-run-card">
+                    <span class="last-run-icon">↻</span>
+                    <span class="last-run-copy"><small id="lastRunLabel">ÚLTIMA COLHEITA</small><b id="lastRunScore">PRONTO PARA JOGAR</b></span>
+                    <span class="last-run-arrow">›</span>
+                </div>
+                <button id="startBtn" class="play-button" type="button">
+                    <span class="play-button-icon">▶</span>
+                    <span class="play-button-copy"><b>COMEÇAR PARTIDA</b><small>ENTRAR NO POMAR</small></span>
+                    <span class="play-key">ENTER</span>
+                </button>
+                <div class="control-hint"><span class="control-key">MOUSE</span><span>arraste para mover a cesta</span></div>
+            </aside>
+
+            <div class="world-art" aria-label="Pomar de maçãs">
+                <img class="orchard-art" src="assets/orchard-hero.svg" alt="Macieira carregada e cesta pronta para a colheita">
+                <div class="art-marker marker-top"><span class="marker-pulse"></span> CLIMA DINÂMICO</div>
+                <div class="art-marker marker-bottom"><img src="assets/weather-storm.svg" alt=""><span><small>ALERTA DE CAMPO</small><b>Tempestades à vista</b></span></div>
+                <div class="world-orbit orbit-one"></div>
+                <div class="world-orbit orbit-two"></div>
+            </div>
+
+            <aside class="loadout-panel">
+                <div class="panel-heading">
+                    <span><small>PREPARAÇÃO</small><b>SEU EQUIPAMENTO</b></span>
+                    <span class="gear-mark">✳</span>
+                </div>
+                <div class="wallet-strip"><span>CARTEIRA</span><b>✦ <strong id="shopCoins">0</strong></b></div>
+                <section id="shop" class="loadout-list" aria-label="Loja de power-ups">
+                    <article class="shop-item loadout-item">
+                        <span class="loadout-icon basket-icon">▱</span>
+                        <span class="item-info"><b class="item-name">CESTA AMPLIADA</b><small>+50% de largura · 10s</small></span>
+                        <span class="loadout-buy"><small class="item-cost">✦ 100</small><button id="btnBuyBasket" type="button">EQUIPAR</button></span>
+                    </article>
+                    <article class="shop-item loadout-item">
+                        <span class="loadout-icon double-icon">×2</span>
+                        <span class="item-info"><b class="item-name">COLHEITA DUPLA</b><small>Moedas em dobro · 1 run</small></span>
+                        <span class="loadout-buy"><small class="item-cost">✦ 250</small><button id="btnBuyDouble" type="button">EQUIPAR</button></span>
+                    </article>
+                    <article class="shop-item loadout-item">
+                        <span class="loadout-icon slow-icon">⌁</span>
+                        <span class="item-info"><b class="item-name">TEMPO LENTO</b><small>Queda reduzida · 5s</small></span>
+                        <span class="loadout-buy"><small class="item-cost">✦ 75</small><button id="btnBuySlowMo" type="button">EQUIPAR</button></span>
+                    </article>
+                </section>
+                <details id="basketCollection" class="basket-collection">
+                    <summary>
+                        <img id="basketPreview" src="assets/basket.svg" alt="Cesta de palha equipada">
+                        <span class="basket-summary-copy"><b id="basketSkinLabel">CESTA DE PALHA</b><small>VISUAIS DE CESTA</small></span>
+                        <small>PERSONALIZAR</small>
+                    </summary>
+                    <div class="basket-skin-list">
+                        <article class="basket-skin-item" data-skin-card="woven">
+                            <img src="assets/basket.svg" alt="">
+                            <span><b>CESTA DE PALHA</b><small>PADRÃO · GRATUITA</small></span>
+                            <button type="button" data-buy-basket-skin="woven">EQUIPAR</button>
+                        </article>
+                        <article class="basket-skin-item" data-skin-card="golden">
+                            <img src="assets/basket-golden.svg" alt="">
+                            <span><b>CESTA DOURADA</b><small>✦ 150 · permanente</small></span>
+                            <button type="button" data-buy-basket-skin="golden">COMPRAR</button>
+                        </article>
+                        <article class="basket-skin-item" data-skin-card="jade">
+                            <img src="assets/basket-jade.svg" alt="">
+                            <span><b>CESTA JADE</b><small>✦ 300 · permanente</small></span>
+                            <button type="button" data-buy-basket-skin="jade">COMPRAR</button>
+                        </article>
+                    </div>
+                </details>
+                <div class="loadout-footer"><span class="ready-light"></span><span>POWER-UPS EQUIPADOS SÃO SALVOS NA SUA PRÓXIMA PARTIDA</span></div>
+            </aside>
+        </section>
+
+        <footer class="game-footer">
+            <div class="footer-mode"><span class="footer-index">01</span><span><small>MODO DE JOGO</small><b>COLHEITA INFINITA</b></span></div>
+            <div class="weather-cycle">
+                <span class="weather-cycle-label">CONDIÇÕES DO POMAR</span>
+                <span class="weather-chip"><img src="assets/weather-wind.svg" alt="">VENTANIA</span>
+                <span class="weather-chip"><img src="assets/weather-storm.svg" alt="">TEMPORAL</span>
+                <span class="weather-chip"><img src="assets/weather-rainbow.svg" alt="">ARCO-ÍRIS</span>
+                <span class="weather-chip"><img src="assets/weather-fog.svg" alt="">NEBLINA</span>
+                <span class="weather-chip"><img src="assets/weather-leaves.svg" alt="">FOLHAS</span>
+            </div>
+            <span id="musicWarning">♫ MÚSICA ORIGINAL DO LOBBY</span>
+        </footer>
+    </main>
+</body>
+</html>
